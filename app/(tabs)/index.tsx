@@ -1,4 +1,5 @@
-import { FlatList, Image, ImageBackground, ScrollView, StyleSheet, Text, View } from "react-native";
+import { FlatList, ImageBackground, ScrollView, StyleSheet, Text, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 
 import { colors } from "../../constants/colors";
 
@@ -8,6 +9,7 @@ const premiumListings = [
     title: "Villa lagonée",
     location: "Punaauia",
     price: "18 000 000 XPF",
+    tag: "Ultra luxe",
     image:
       "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=80",
   },
@@ -16,6 +18,7 @@ const premiumListings = [
     title: "Bungalow plage",
     location: "Moorea",
     price: "9 500 000 XPF",
+    tag: "Vue mer",
     image:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80",
   },
@@ -24,6 +27,7 @@ const premiumListings = [
     title: "Bateau excursion",
     location: "Tahiti",
     price: "6 200 000 XPF",
+    tag: "Expérience",
     image:
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
   },
@@ -32,6 +36,7 @@ const premiumListings = [
     title: "Surf trip",
     location: "Teahupo'o",
     price: "1 200 000 XPF",
+    tag: "Aventure",
     image:
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
   },
@@ -43,6 +48,7 @@ const favoriteListings = [
     title: "Bijoux perles",
     location: "Papeete",
     price: "120 000 XPF",
+    tag: "Coup de cœur",
     image:
       "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
   },
@@ -51,6 +57,7 @@ const favoriteListings = [
     title: "Scooter urbain",
     location: "Faa'a",
     price: "320 000 XPF",
+    tag: "Pratique",
     image:
       "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80",
   },
@@ -59,6 +66,7 @@ const favoriteListings = [
     title: "Artisanat local",
     location: "Mahina",
     price: "45 000 XPF",
+    tag: "Authentique",
     image:
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=800&q=80",
   },
@@ -67,6 +75,7 @@ const favoriteListings = [
     title: "Planches SUP",
     location: "Arue",
     price: "210 000 XPF",
+    tag: "Sport",
     image:
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
   },
@@ -77,16 +86,23 @@ const ListingCard = ({
   location,
   price,
   image,
+  tag,
   variant = "premium",
 }: {
   title: string;
   location: string;
   price: string;
   image: string;
+  tag: string;
   variant?: "premium" | "favorite";
 }) => (
   <View style={[styles.card, variant === "favorite" && styles.cardCompact]}>
-    <Image source={{ uri: image }} style={styles.cardImage} />
+    <ImageBackground source={{ uri: image }} style={styles.cardImage}>
+      <LinearGradient colors={["rgba(0,0,0,0.6)", "transparent"]} style={styles.cardGradient} />
+      <View style={styles.badge}>
+        <Text style={styles.badgeText}>{tag}</Text>
+      </View>
+    </ImageBackground>
     <View style={styles.cardContent}>
       <Text style={styles.cardTitle}>{title}</Text>
       <Text style={styles.cardLocation}>{location}</Text>
@@ -110,6 +126,14 @@ export default function HomeScreen() {
           <Text style={styles.heroSubtitle}>
             Découvrez les meilleures annonces premium et gardez vos favoris sous les yeux.
           </Text>
+          <View style={styles.heroChips}>
+            <View style={styles.heroChip}>
+              <Text style={styles.heroChipText}>+200 annonces</Text>
+            </View>
+            <View style={styles.heroChip}>
+              <Text style={styles.heroChipText}>Premium vérifiées</Text>
+            </View>
+          </View>
         </View>
       </ImageBackground>
 
@@ -130,6 +154,7 @@ export default function HomeScreen() {
               location={item.location}
               price={item.price}
               image={item.image}
+              tag={item.tag}
             />
           )}
         />
@@ -152,6 +177,7 @@ export default function HomeScreen() {
               location={item.location}
               price={item.price}
               image={item.image}
+              tag={item.tag}
               variant="favorite"
             />
           )}
@@ -178,6 +204,22 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(14, 124, 134, 0.65)",
     borderRadius: 20,
     padding: 20,
+  },
+  heroChips: {
+    marginTop: 14,
+    flexDirection: "row",
+    gap: 8,
+  },
+  heroChip: {
+    backgroundColor: "rgba(255,255,255,0.2)",
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  heroChipText: {
+    color: colors.surface,
+    fontSize: 12,
+    fontWeight: "600",
   },
   heroTitle: {
     fontSize: 24,
@@ -231,6 +273,25 @@ const styles = StyleSheet.create({
   cardImage: {
     width: "100%",
     height: 120,
+    justifyContent: "flex-start",
+  },
+  cardGradient: {
+    height: "100%",
+    width: "100%",
+    position: "absolute",
+  },
+  badge: {
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(255,255,255,0.85)",
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    margin: 10,
+  },
+  badgeText: {
+    color: colors.primaryDark,
+    fontSize: 11,
+    fontWeight: "700",
   },
   cardContent: {
     padding: 12,
