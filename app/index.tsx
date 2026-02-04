@@ -58,6 +58,30 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
 
+        <View style={styles.heroCard}>
+          <View style={styles.heroContent}>
+            <Text style={styles.heroTitle}>Une marketplace qui vous ressemble</Text>
+            <Text style={styles.heroSubtitle}>
+              Des vendeurs de confiance, une navigation simple, et des offres près de chez vous.
+            </Text>
+            <View style={styles.heroStats}>
+              <View style={styles.heroStat}>
+                <Text style={styles.heroStatValue}>24h</Text>
+                <Text style={styles.heroStatLabel}>Réponse moyenne</Text>
+              </View>
+              <View style={styles.heroStat}>
+                <Text style={styles.heroStatValue}>4.8★</Text>
+                <Text style={styles.heroStatLabel}>Satisfaction</Text>
+              </View>
+            </View>
+          </View>
+          <View style={styles.heroVisual}>
+            <View style={styles.heroCircleLarge} />
+            <View style={styles.heroCircleSmall} />
+            <View style={styles.heroWave} />
+          </View>
+        </View>
+
         <LinearGradient
           colors={[colors.lagoon, colors.ocean]}
           start={{ x: 0, y: 0 }}
@@ -318,5 +342,89 @@ const styles = StyleSheet.create({
   helperButtonText: {
     color: colors.white,
     fontWeight: '600',
+  },
+  heroCard: {
+    backgroundColor: colors.white,
+    borderRadius: 24,
+    padding: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 16,
+    shadowColor: '#000',
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    elevation: 3,
+  },
+  heroContent: {
+    flex: 1,
+    gap: 10,
+  },
+  heroTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: colors.slate,
+  },
+  heroSubtitle: {
+    fontSize: 13,
+    color: '#4B5563',
+    lineHeight: 19,
+  },
+  heroStats: {
+    flexDirection: 'row',
+    gap: 12,
+    marginTop: 4,
+  },
+  heroStat: {
+    backgroundColor: colors.mist,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    flex: 1,
+  },
+  heroStatValue: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: colors.ocean,
+  },
+  heroStatLabel: {
+    fontSize: 11,
+    color: '#6B7280',
+    marginTop: 2,
+  },
+  heroVisual: {
+    width: 92,
+    height: 110,
+    borderRadius: 18,
+    backgroundColor: colors.sand,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+  },
+  heroCircleLarge: {
+    position: 'absolute',
+    width: 90,
+    height: 90,
+    borderRadius: 45,
+    backgroundColor: colors.lagoon,
+    top: -20,
+    right: -20,
+    opacity: 0.7,
+  },
+  heroCircleSmall: {
+    position: 'absolute',
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: colors.coral,
+    left: -10,
+    top: 28,
+    opacity: 0.8,
+  },
+  heroWave: {
+    width: '100%',
+    height: 38,
+    backgroundColor: colors.ocean,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
   },
 });
